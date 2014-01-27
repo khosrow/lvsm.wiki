@@ -1,8 +1,8 @@
-The configuration file can be specified on the command line
+On startup `lvsm` looks for a configuration file. By the default the program will look for `/etc/lvsm.conf`.
+
+The configuration file can also be specified on the command line
 
     $ lvsm --config=configfile
-    
-Otherwise the program will look for `/etc/lvsm.conf`
 
 Valid configuration directives are as follows:
 
