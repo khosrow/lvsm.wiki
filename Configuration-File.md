@@ -48,7 +48,7 @@ This section is only needed if users wish `lvsm` to manage all the configuration
 SNMP is only used if the version of keepalived supports it. It is used by `lvsm` to enable/disable real servers.
 
 * **keepalived-mib**: Path to the KEEPALIVED-MIB file.
-  * Default: KEEPALIVED-MIB
+  * Default: `KEEPALIVED-MIB`
 * **snmp_community**: Community name with read and write permission.
 * **snmp_host**: Hostname with the read and write permissions.
 * **snmp_user**: Username if authentication is needed.
