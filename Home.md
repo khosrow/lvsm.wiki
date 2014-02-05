@@ -1,5 +1,3 @@
-# LVS Manger - a shell to manage LVS and iptables
-
 *lvsm* provides a command shell to manage a [Linux Virtual Server (LVS)](http://linuxvirtualserver.org) 
 as a unified system and aims to simplify the management of such systems.
 The program assumes a Linux server running IPVS with [iptables](http://netfilter.org/projects/iptables)
