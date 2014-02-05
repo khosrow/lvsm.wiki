@@ -10,11 +10,11 @@ Comments start with `#` to the end of the line and can start anywhere in a line.
 
 
 ##### List of Sections
-[General](#General Options)  
-[Director](#Director Options)  
-[Firewall](#Firewall Options)  
-[Source Control](#Source Control Options)  
-[SNMP](#SNMP Options)  
+[General](#wiki-general-options)  
+[Director](#wiki-director-options)  
+[Firewall](#wiki-firewall-options)  
+[Source Control](#wiki-source-control-options)  
+[SNMP](#wiki-snmp-options)  
 
 ## General Options
 * **ipvsadm**: Location of the *ipvsadm* binary. 
