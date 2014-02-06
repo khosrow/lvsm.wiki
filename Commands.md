@@ -35,14 +35,15 @@ Available commands are
 ### restart 
 Restarts a given module. For this command to work the configuration items ``director_cmd`` and/or ``firewall_cmd`` need to be set up in the ``lvsm.conf`` file.
 
-Usage:  
-```  restart <module>```
+Usage:
+  
+    restart <module>
 
 Where `<module>` is one of:
 
 | Option     | Result                        |
 |:-----------|:------------------------------|
-|`director`  |restart the lvs director       |
+|`director`  | restart the lvs director      |
 |`firewall`  | restart the iptables firewall |
 
 
@@ -57,8 +58,9 @@ Available commands are
 ### show 
 Will display the configuration for the specified module. 
 
-Usage:   
-```show <module>```
+Usage: 
+  
+    show <module>
     
 Where `<module>` is one of:
 
@@ -69,14 +71,17 @@ Where `<module>` is one of:
 
 
 Example:   
-```lvsm(configure)# show director```
+
+    lvsm(configure)# show director
 
 
-### show
-Opens the configuration file for the module using an editor. *note:* the editor is currently set to **vi**.
+### edit
+Opens the configuration file for the module using an editor. 
+*Note:* the editor is currently set to **vi**.
 
 Usage:   
-```show <module>```
+
+    edit <module>
 
 Where ``<module>`` is one of:
 
@@ -86,66 +91,120 @@ Where ``<module>`` is one of:
 |`firewall`     | edit the iptables configuration     |
 
 Example:
-```lvsm(configure)# edit director```
+
+    lvsm(configure)# edit director
                                                                                                     
-* **sync**: sync all configuration files across the cluster by first commiting to a `revision control system`_. Currently only `subversion`_ is supported.
+### sync
+Synchronizes all configuration files across the cluster by first commiting to a **revision control system**. Currently only `subversion` and `git` are supported.
 
 Example:   
-```lvsm(configure)# sync```
+
+    lvsm(configure)# sync
 
 # Virtual level
 
 In this level the status of the live setup can be viewed.
 
-* **show**: show the running status of the given module. 
+### status
+Show the running status of all virtual servers.
 
 Usage:
-```show <module>```
+   
+    status
+
+### show 
+Show the running status of one or more virtual server(s).
+
+Usage:
+
+    show tcp|udp|fwm <vip> [<port>]
     
-``<module>`` can be one of the following
+The options are defined below
 
-+------------------------------------+-------------------------------------+
-| Option                             | Result                              |
-+====================================+=====================================+
-|``director``                        | show the running ipvs status        |
-+------------------------------------+-------------------------------------+
-|``firewall``                        | show the iptables status            |
-+------------------------------------+-------------------------------------+
-|``nat``                             | show the iptables NAT tables        |
-+------------------------------------+-------------------------------------+
-|``real <server> <port>``            | show the status of a real server    |
-+------------------------------------+-------------------------------------+
-|``virtual tcp|udp|fwm <vip> <port>``| show the status of virtual server   |
-+------------------------------------+-------------------------------------+
+| Option          | Meaning                                                             |
+|:----------------|:-------------------------------------------------------------------|
+|`<service>`      | service type of tcp, udp, or fwm. Refer to *ipvsadm* documentation for more info.|
+|`<vip>`          | hostname or IP address of the virtual server                       |
+|`<port>`         | ***optional***. the port name or number associated with the server |
 
-examples:
 
-::
+Examples:
 
-    lvsm(status)# show firewall
+    lvsm(live)(virtual)# show udp 10.10.10.20 53   
+    lvsm(live)(virtual)# show tcp mysite
 
-::
+### enable
+Enable a real server. 
+This option is dependent on the director type. 
+* Under **ldirectord** it is supported only when the `maintenancedir` is set in `ldirectord.conf`. 
+* Under **keepalived** it is supported only when SNMP support is enabled and SNMP is configured in read/write mode to have access to Keepalived.
 
-    lvsm(status)# show virtual mysite http
+Usage:
 
-::
+    enable real <server> [<port>]
+
+### disable
+Disable a real server in **ipvs**.
+This option is dependent on the director type. 
+* Under **ldirectord** it is supported only when the `maintenancedir` is set in `ldirectord.conf`. 
+* Under **keepalived** it is supported only when SNMP support is enabled and SNMP is configured in read/write mode to have access to Keepalived.
+
+Usage:
+
+    disable real <server> [<port>]
+
+# Real Level
+
+In this level 
+
+### show
+
+Show information about a specific real server.
+
+Usage:
+
+    show <server> [<port>]
+
+### enable
+Enable a real server. 
+This option is dependent on the director type. 
+* Under **ldirectord** it is supported only when the `maintenancedir` is set in `ldirectord.conf`. 
+* Under **keepalived** it is supported only when SNMP support is enabled and SNMP is configured in read/write mode to have access to Keepalived.
+
+Usage:
+
+    enable real <server> [<port>]
+
+### disable
+Disable a real server in **ipvs**.
+This option is dependent on the director type. 
+* Under **ldirectord** it is supported only when the `maintenancedir` is set in `ldirectord.conf`. 
+* Under **keepalived** it is supported only when SNMP support is enabled and SNMP is configured in read/write mode to have access to Keepalived.
+
+Usage:
+
+    disable real <server> [<port>]
+
+# Firewall Level
+
+This level provides information about the **iptables** filters.
+
+### status
+Display the status of all packet filtering rules.
+
+Usage:
+   
+    status
+
+### show 
+Show the running status of specific packet filter tables.
+
+Usage:
+
+    show <table>
     
-    lvs(status)# show real fe-01 http
+| Table     | Meaning                                                                |
+|:----------|:-----------------------------------------------------------------------|
+|`nat`      | show the network address translation table in the **prerouting** chain |
+|`filters`  | show the filter table in the **input** chain                           |
 
-* **enable**: enable a real server. 
-This option is dependent on the director type. Currently only **ldirectord** is supported.
-
-Usage:
-
-::
-
-    enable real <server> <port>
-
-* **disable**: disable a real server in *ipvs*. 
-This option is dependent on the director type. Currently only **ldirectord** is supported.
-
-Usage:
-
-::
-
-    disable real <server> <port>
