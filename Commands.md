@@ -2,30 +2,38 @@ Commands are broken down into different levels, similar to shells like
 [crmsh](http://savannah.nongnu.org/projects/crmsh/), and each new level will present different commands.
 
 ### Table of Contents
-* [Common Commands](wiki-common-commands)
-* [Live Level](wiki-live-level)
-  * [Configure Level](wiki-configure-level)
-  * [Virtual Level](wiki-virtual-level)
-  * [Real Level](wiki-real-level)
-  * [Firewall Level](wiki-firewall-level)
+* [Common Commands](#wiki-common-commands)
+* [Live Level](#wiki-live-level)
+  * [Configure Level](#wiki-configure-level)
+  * [Virtual Level](#wiki-virtual-level)
+  * [Real Level](#wiki-real-level)
+  * [Firewall Level](#wiki-firewall-level)
+
 # Common Commands
 
 Commands below will work at all levels.
 
-## Set
+### set
 Change or show display settings inside lvsm. 
 
-**help**: print a relevant help messge depending on the level
+### help
+Print a relevant help messge depending on the level.
 
-**end**: return to the previous
+### end
+Return to the previous level.
 
-**exit, quit**: exit the lvsm shell
+### exit
+Exit the lvsm shell.
+
+### quit 
+Exit the lvsm shell.
 
 # Live Level
 
 Available commands are
 
-* **restart**: restart a given module. For this command to work the configuration items ``director_cmd`` and/or ``firewall_cmd`` need to be set up in the ``lvsm.conf`` file.
+### restart 
+Restarts a given module. For this command to work the configuration items ``director_cmd`` and/or ``firewall_cmd`` need to be set up in the ``lvsm.conf`` file.
 
 Usage:  
 ```  restart <module>```
@@ -46,7 +54,8 @@ control and/or cluster mode. Configure mode provides access to the director conf
 
 Available commands are
 
-* **show**: will display the configuration for the specified module. 
+### show 
+Will display the configuration for the specified module. 
 
 Usage:   
 ```show <module>```
@@ -63,7 +72,8 @@ Example:
 ```lvsm(configure)# show director```
 
 
-* **edit**: open the configuration file for the module using an editor. *note:* the editor is currently set to **vi**.
+### show
+Opens the configuration file for the module using an editor. *note:* the editor is currently set to **vi**.
 
 Usage:   
 ```show <module>```
