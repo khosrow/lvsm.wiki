@@ -1,13 +1,10 @@
-========
-Commands
-========
-
 Commands are broken down into different levels, similar to shells like 
-`crmsh`_, and each new level will present different commands.
+[crmsh](http://savannah.nongnu.org/projects/crmsh/), and each new level will present different commands.
 
----------------
-common commands
----------------
+### Table of Contents
+* (Common Commands)[wiki-Common-Commands]
+
+# Common Commands
 
 Commands below will work at all levels.
 
@@ -19,113 +16,76 @@ Commands below will work at all levels.
 
 **exit, quit**: exit the lvsm shell
 
----------------
-main level
----------------
+# Live Level
 
 Available commands are
 
 * **restart**: restart a given module. For this command to work the configuration items ``director_cmd`` and/or ``firewall_cmd`` need to be set up in the ``lvsm.conf`` file.
 
-Usage:
+Usage:  
+```  restart <module>```
 
-::
+Where `<module>` is one of:
 
-    restart <module>
-
-Where ``<module>`` is one of:
-
-+------------------------------------+-------------------------------------+
-| Option                             | Result                              |
-+====================================+=====================================+
-|``director``                        | restart the lvs director            |
-+------------------------------------+-------------------------------------+
-|``firewall``                        | restart the iptables firewall       |
-+------------------------------------+-------------------------------------+
+| Option     | Result                        |
+|:-----------|:------------------------------|
+|`director`  |restart the lvs director       |
+|`firewall`  | restart the iptables firewall |
 
 
----------------
-configure level
----------------
 
-Enter configuration mode. In this mode, the configuration files can be viewed and synced if under version
+# Configure Level
+
+Enters configuration mode. In this mode, the configuration files can be viewed and synced if under version
 control and/or cluster mode. Configure mode provides access to the director configuration as well as firewall rules. 
 
 Available commands are
 
 * **show**: will display the configuration for the specified module. 
 
-Usage: 
-
-::
-
-    show <module>
+Usage:   
+```show <module>```
     
-    
-Where ``<module>`` is one of:
+Where `<module>` is one of:
 
-+------------------------------------+-------------------------------------+
-| Option                             | Result                              |
-+====================================+=====================================+
-|``director``                        | show the director configuration     |
-+------------------------------------+-------------------------------------+
-|``firewall``                        | show the iptables configuration     |
-+------------------------------------+-------------------------------------+
+| Option           | Result                              |
+|:-----------------|:------------------------------------|
+|`director`        | show the director configuration     |
+|`firewall`        | show the iptables configuration     |
 
-example:
 
-.. code-block::
-
-    lvsm(configure)# show director
+Example:   
+```lvsm(configure)# show director```
 
 
 * **edit**: open the configuration file for the module using an editor. *note:* the editor is currently set to **vi**.
 
-Usage:
-
-::
-    
-    show <module>
+Usage:   
+```show <module>```
 
 Where ``<module>`` is one of:
 
-+------------------------------------+-------------------------------------+
-| Option                             | Result                              |
-+====================================+=====================================+
-|``director``                        | edit the director configuration     |
-+------------------------------------+-------------------------------------+
-|``firewall``                        | edit the iptables configuration     |
-+------------------------------------+-------------------------------------+
+| Option        | Result                              |
+|:--------------|:------------------------------------|
+|`director`     | edit the director configuration     |
+|`firewall`     | edit the iptables configuration     |
 
-
-example:
-
-.. code-block::
-
-    lvsm(configure)# edit director
+Example:
+```lvsm(configure)# edit director```
                                                                                                     
 * **sync**: sync all configuration files across the cluster by first commiting to a `revision control system`_. Currently only `subversion`_ is supported.
 
-example:
+Example:   
+```lvsm(configure)# sync```
 
-.. code-block::
+# Virtual level
 
-    lvsm(configure)# sync
-
-
-------------
-status level
-------------
-
-Enter status mode. In this level the status of the live setup can be viewed.
+In this level the status of the live setup can be viewed.
 
 * **show**: show the running status of the given module. 
 
 Usage:
-
-::
-
-    show <module>
+```show <module>```
     
 ``<module>`` can be one of the following
 
