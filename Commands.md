@@ -2,13 +2,18 @@ Commands are broken down into different levels, similar to shells like
 [crmsh](http://savannah.nongnu.org/projects/crmsh/), and each new level will present different commands.
 
 ### Table of Contents
-* (Common Commands)[wiki-Common-Commands]
-
+* [Common Commands](wiki-common-commands)
+* [Live Level](wiki-live-level)
+  * [Configure Level](wiki-configure-level)
+  * [Virtual Level](wiki-virtual-level)
+  * [Real Level](wiki-real-level)
+  * [Firewall Level](wiki-firewall-level)
 # Common Commands
 
 Commands below will work at all levels.
 
-**set**: change or show display settings inside lvsm. 
+## Set
+Change or show display settings inside lvsm. 
 
 **help**: print a relevant help messge depending on the level
 
