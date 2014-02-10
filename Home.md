@@ -9,14 +9,14 @@ The program can be run as a shell by simply running `lvsm` or invoked as a comma
 
 One or more of the following software is required for correct functionality of *lvsm*:
 
-* iptables
-* ipvsadm
-* svn
-* git
-* dsh
-* vi
-* pyparsing
-* snimpy
+* [iptables](http://www.netfilter.org/projects/iptables)
+* [ipvsadm](http://www.linuxvirtualserver.org/)
+* [svn](http://subversion.tigris.org)
+* [git](http://git-scm.com)
+* [dsh](http://www.netfort.gr.jp/~dancer/software/dsh.html.en)
+* [vi](http://en.wikipedia.org/wiki/Vi)
+* [pyparsing](http://pyparsing.wikispaces.com/)
+* [snimpy](https://pypi.python.org/pypi/snimpy/)
 
 # Further Documentation
 
