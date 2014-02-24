@@ -4,10 +4,10 @@ Commands are broken down into different levels, similar to shells like
 ### Table of Contents
 * [Common Commands](#wiki-common-commands)
 * [Live Level](#wiki-live-level)
-  * [Configure Level](#wiki-configure-level)
   * [Virtual Level](#wiki-virtual-level)
   * [Real Level](#wiki-real-level)
   * [Firewall Level](#wiki-firewall-level)
+* [Configure Level](#wiki-configure-level)
 
 # Common Commands
 
@@ -47,61 +47,7 @@ Where `<module>` is one of:
 |`firewall`  | restart the iptables firewall |
 
 
-
-# Configure Level
-
-Enters configuration mode. In this mode, the configuration files can be viewed and synced if under version
-control and/or cluster mode. Configure mode provides access to the director configuration as well as firewall rules. 
-
-Available commands are
-
-### show 
-Will display the configuration for the specified module. 
-
-Usage: 
-  
-    show <module>
-    
-Where `<module>` is one of:
-
-| Option           | Result                              |
-|:-----------------|:------------------------------------|
-|`director`        | show the director configuration     |
-|`firewall`        | show the iptables configuration     |
-
-
-Example:   
-
-    lvsm(configure)# show director
-
-
-### edit
-Opens the configuration file for the module using an editor. 
-*Note:* the editor is currently set to **vi**.
-
-Usage:   
-
-    edit <module>
-
-Where ``<module>`` is one of:
-
-| Option        | Result                              |
-|:--------------|:------------------------------------|
-|`director`     | edit the director configuration     |
-|`firewall`     | edit the iptables configuration     |
-
-Example:
-
-    lvsm(configure)# edit director
-                                                                                                    
-### sync
-Synchronizes all configuration files across the cluster by first commiting to a **revision control system**. Currently only `subversion` and `git` are supported.
-
-Example:   
-
-    lvsm(configure)# sync
-
-# Virtual level
+# Virtual Level
 
 In this level the status of the live setup can be viewed.
 
@@ -208,3 +154,56 @@ Usage:
 |`nat`      | show the network address translation table in the **prerouting** chain |
 |`filters`  | show the filter table in the **input** chain                           |
 
+
+# Configure Level
+
+Enters configuration mode. In this mode, the configuration files can be viewed and synced if under version
+control and/or cluster mode. Configure mode provides access to the director configuration as well as firewall rules. 
+
+Available commands are
+
+### show 
+Will display the configuration for the specified module. 
+
+Usage: 
+  
+    show <module>
+    
+Where `<module>` is one of:
+
+| Option           | Result                              |
+|:-----------------|:------------------------------------|
+|`director`        | show the director configuration     |
+|`firewall`        | show the iptables configuration     |
+
+
+Example:   
+
+    lvsm(configure)# show director
+
+
+### edit
+Opens the configuration file for the module using an editor. 
+*Note:* the editor is currently set to **vi**.
+
+Usage:   
+
+    edit <module>
+
+Where ``<module>`` is one of:
+
+| Option        | Result                              |
+|:--------------|:------------------------------------|
+|`director`     | edit the director configuration     |
+|`firewall`     | edit the iptables configuration     |
+
+Example:
+
+    lvsm(configure)# edit director
+                                                                                                    
+### sync
+Synchronizes all configuration files across the cluster by first commiting to a **revision control system**. Currently only `subversion` and `git` are supported.
+
+Example:   
+
+    lvsm(configure)# sync
