@@ -32,6 +32,7 @@ Comments start with `#` to the end of the line and can start anywhere in a line.
 * **director_bin**: Path to the binary of the director program.
 * **director_cmd**: Command to reload the director configuration.
 * **director_config**: Location of the director configuration file.
+* **parse_director_config**: Whether or not to parse the director config file before saving it. Valid values are `yes` or `no`. Defaults to `yes`.
 
 ## Firewall (iptables) Options
 * **firewall_config**: Location of the iptables configuration file.
