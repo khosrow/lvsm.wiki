@@ -18,7 +18,7 @@ One or more of the following software is required for correct functionality of *
 * [pyparsing](http://pyparsing.wikispaces.com/)
 * [snimpy](https://pypi.python.org/pypi/snimpy/)
 
-# Further Documentation
+# Documentation
 
 The documentation has been broken up into three parts:  
 * [Command line options](Command-Line-Options): Describes options available for invoking the program.
